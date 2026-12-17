@@ -1,0 +1,77 @@
+services:
+
+  initHub:
+    image: alpine:latest
+    volumes:
+      - ./_seed/central:/seedCentral:ro
+      - ./_seed/remote:/seedRemote:ro
+      - central-node-data:/central/appData
+      - node-data1:/node1/appData
+      - node-data2:/node2/appData
+    entrypoint: [ "/bin/sh", "-c" ]
+    command:
+      - |
+        [ -f /central/appData/intelligencehub-configuration.json ] || cp -r /seedCentral/. /central/appData
+        chown -R 1000:1000 /central/appData
+        for dir in /node1/appData /node2/appData; do
+          [ -f "$$dir/intelligencehub-remoteconfig.json" ] || cp -r /seedRemote/. "$$dir"
+          chown -R 1000:1000 "$$dir"
+        done
+        exit 0
+
+  hbCentral:
+    image: ${HB_VERSION:-highbyte/intelligence-hub:4.5.0}
+    hostname: hbCentral
+    depends_on:
+      initHub:
+        condition: service_completed_successfully
+    ports:
+      - 43455:45245
+    environment:
+      ACCEPT_EULA: Y
+    volumes:
+      - central-node-data:/usr/local/highbyte/appData
+
+  hbRemote1:
+    image: ${HB_VERSION:-highbyte/intelligence-hub:4.5.0}
+    hostname: hbRemote1
+    depends_on:
+      initHub:
+        condition: service_completed_successfully
+    ports:
+      - 43555:45245
+    environment:
+      ACCEPT_EULA: Y
+    volumes:
+      - node-data1:/usr/local/highbyte/appData
+
+  hbRemote2:
+    image: ${HB_VERSION:-highbyte/intelligence-hub:4.5.0}
+    hostname: hbRemote2
+    depends_on:
+      initHub:
+        condition: service_completed_successfully
+    ports:
+      - 43655:45245
+    environment:
+      ACCEPT_EULA: Y
+    volumes:
+      - node-data2:/usr/local/highbyte/appData
+
+  caddy:
+    image: caddy:latest
+    depends_on:
+      - hbCentral
+      - hbRemote1
+      - hbRemote2
+    ports:
+      - "${CADDY_PORT:-45045}:${CADDY_PORT:-45045}"
+    environment:
+      CADDY_PORT: ${CADDY_PORT:-45045}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+volumes:
+  central-node-data:
+  node-data1:
+  node-data2:

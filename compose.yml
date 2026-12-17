@@ -1,0 +1,20 @@
+include:
+  - compose.base.yml
+
+services:
+
+  hbRemote1:
+    environment:
+      JAVA_TOOL_OPTIONS: -Dvfs.sftp.sshdir=/usr/local/highbyte/sftp-keys
+    volumes:
+      - ./ssh:/usr/local/highbyte/sftp-keys:ro
+
+  sftp:
+    image: atmoz/sftp
+    container_name: sftp-test
+    ports:
+      - "2922:22"
+    volumes:
+      - ./keys/id_rsa.pub:/home/hbuser/.ssh/keys/id_rsa.pub:ro
+      - ./upload:/home/hbuser/upload
+    command: hbuser::1001

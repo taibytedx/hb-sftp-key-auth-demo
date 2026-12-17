@@ -1,0 +1,50 @@
+:{$CADDY_PORT} {
+	log {
+		format json
+	}
+
+	@hbCentraldata path /hbCentral/mcp* /hbCentral/i3x* /hbCentral/data*
+	handle @hbCentraldata {
+		uri strip_prefix /hbCentral
+		reverse_proxy hbCentral:8885 {
+			header_up X-Forwarded-Prefix /hbCentral/
+		}
+	}
+
+	redir /hbCentral/config /hbCentral/config/ 308
+	handle_path /hbCentral/config/* {
+		reverse_proxy hbCentral:45245 {
+			header_up X-Forwarded-Prefix /hbCentral/config/
+		}
+	}
+
+	@hbRemote1data path /hbRemote1/mcp* /hbRemote1/i3x* /hbRemote1/data*
+	handle @hbRemote1data {
+		uri strip_prefix /hbRemote1
+		reverse_proxy hbRemote1:8885 {
+			header_up X-Forwarded-Prefix /hbRemote1/
+		}
+	}
+
+	redir /hbRemote1/config /hbRemote1/config/ 308
+	handle_path /hbRemote1/config/* {
+		reverse_proxy hbRemote1:45245 {
+			header_up X-Forwarded-Prefix /hbRemote1/config/
+		}
+	}
+
+	@hbRemote2data path /hbRemote2/mcp* /hbRemote2/i3x* /hbRemote2/data*
+	handle @hbRemote2data {
+		uri strip_prefix /hbRemote2
+		reverse_proxy hbRemote2:8885 {
+			header_up X-Forwarded-Prefix /hbRemote2/
+		}
+	}
+
+	redir /hbRemote2/config /hbRemote2/config/ 308
+	handle_path /hbRemote2/config/* {
+		reverse_proxy hbRemote2:45245 {
+			header_up X-Forwarded-Prefix /hbRemote2/config/
+		}
+	}
+}
