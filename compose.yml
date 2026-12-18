@@ -12,8 +12,8 @@ services:
   sftp:
     image: atmoz/sftp
     container_name: sftp-test
-    ports:
-      - "2922:22"
+    #ports:
+    #  - "2222:22"
     volumes:
       - ./keys/id_rsa.pub:/home/hbuser/.ssh/keys/id_rsa.pub:ro
       - ./upload:/home/hbuser/upload

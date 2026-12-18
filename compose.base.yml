@@ -25,8 +25,6 @@ services:
     depends_on:
       initHub:
         condition: service_completed_successfully
-    ports:
-      - 43455:45245
     environment:
       ACCEPT_EULA: Y
     volumes:
@@ -38,8 +36,6 @@ services:
     depends_on:
       initHub:
         condition: service_completed_successfully
-    ports:
-      - 43555:45245
     environment:
       ACCEPT_EULA: Y
     volumes:
@@ -51,8 +47,6 @@ services:
     depends_on:
       initHub:
         condition: service_completed_successfully
-    ports:
-      - 43655:45245
     environment:
       ACCEPT_EULA: Y
     volumes:
