@@ -82,11 +82,11 @@ under `ssh/`, or a recreated container will get rejected on host-key mismatch.
 
 ## Configuring the Designer connection + input
 
-1. Open Designer at `http://localhost:45045/hbRemote1/config/` (or directly at `http://localhost:43555/`).
+1. Open Designer at `http://localhost:45045/hbRemote1/config/`.
 2. Create a **File** connection (already created in the seeded project):
    - Communication Protocol: `SFTP`
    - Host: `sftp` (the compose service name — hbRemote1 and sftp share the compose network)
-   - Port: `22` (the container's internal port, **not** the host-mapped `2922`)
+   - Port: `22`
    - Username: `hbuser`
    - Password: *blank*
    - File Directory: `/upload`
