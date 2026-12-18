@@ -39,14 +39,28 @@ sftp/
   validating this (the `sftp` File connection + `testfile_txt` input, see below), so a fresh
   `hbRemote1` comes up with that connection/input already configured.
 
-## One-time setup (already done in this folder)
+## Getting started
+
+The test keypair (`keys/id_rsa`, `ssh/id_rsa`) and `upload/testfile.txt` are already
+committed, so cloning and starting the stack is enough:
 
 ```bash
-mkdir -p keys upload ssh
+git clone https://github.com/taibytedx/hb-sftp-key-auth-demo.git
+cd hb-sftp-key-auth-demo
+docker compose up -d
+```
+
+Then jump to [Verifying the SFTP server itself](#verifying-the-sftp-server-itself-outside-the-hub)
+or straight to [Configuring the Designer connection + input](#configuring-the-designer-connection--input).
+
+### Regenerating the key (optional)
+
+Only needed if you want to rotate to a fresh keypair instead of using the committed one:
+
+```bash
 ssh-keygen -t rsa -b 4096 -m PEM -f keys/id_rsa -N ""   # PEM format, no passphrase — JSch reads it fine
 cp keys/id_rsa ssh/id_rsa
-echo "test upload file" > upload/testfile.txt
-docker compose up -d
+docker compose restart hbRemote1 sftp
 ```
 
 ## Verifying the SFTP server itself (outside the Hub)
